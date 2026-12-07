@@ -41,8 +41,10 @@ jobs:
           mkdir -p shots
           shot () {
             xcrun simctl terminate "$DEVICE" com.example.airmic 2>/dev/null || true
+            sleep 2
             xcrun simctl launch "$DEVICE" com.example.airmic -AirMicTab "$2" -AirMicShot "$3" -AirMicShotSheet "$4"
-            sleep 6
+            sleep 12
+            if xcrun simctl spawn "$DEVICE" launchctl list | grep -q airmic; then echo "[$1] app running"; else echo "::warning::[$1] app NOT running (crash?)"; fi
             xcrun simctl io "$DEVICE" screenshot "shots/$1.png"
           }
           shot 1-mic-no-speaker   mic      none 0
@@ -52,6 +54,8 @@ jobs:
           shot 5-settings         settings live 0
           shot 6-speaker-sheet    mic      off  1
           ls -la shots
+          echo "--- crash reports"
+          find ~/Library/Logs/DiagnosticReports -name 'AirMic*' -newer "$APP" 2>/dev/null | while read f; do echo "== $f"; head -c 6000 "$f"; echo; done
           for f in shots/*.png; do sips -Z 1200 "$f" >/dev/null; done
       - uses: actions/upload-artifact@v4
         with:
