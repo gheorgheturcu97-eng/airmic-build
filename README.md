@@ -136,3 +136,11 @@ Vezi **[TESTING.md](TESTING.md)** — protocolul pentru iPhone fizic + boxă JBL
 ## 8. Nume și mărci comerciale
 
 „JBL” este marcă înregistrată HARMAN. Aplicația se numește **Air Mic** pe ecranul principal al telefonului, iar în interfață apare doar ca „compatibilă cu boxe Bluetooth, inclusiv JBL”, cu disclaimer. Paleta negru/charcoal/portocaliu și tipografia condensată bold sunt inspirate de ecosistem, fără logo-uri, fonturi sau elemente grafice JBL. Pentru publicare în App Store, evită „JBL” în numele aplicației (Apple respinge aplicațiile care folosesc mărci ale terților în nume fără autorizare).
+
+## 9. Test off-device al procesării semnalului
+
+`tools/dsp-harness/run.sh` compilează **nemodificate** `SignalAnalyzer.swift` și `AudioSettings.swift` pe Linux/macOS (cu un mic înlocuitor pentru Accelerate) și le testează cu semnale sintetice: zgomot, calibrarea VU-metrului, vorbire (fals pozitive), microfonie la 630 Hz / 2,5 kHz / 3,15 kHz, buffere mari de 4800 de cadre, notă cântată cu vibrato și preseturi.
+
+```
+docker run --rm -v "$PWD":/src -w /src swift:6.1-noble tools/dsp-harness/run.sh
+```
