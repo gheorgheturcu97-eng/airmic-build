@@ -1,0 +1,226 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+		1589AED261A55924CA917D8D = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AirMicApp.swift; sourceTree = "<group>"; };
+		CDE18676869A4040AB895B0D = {isa = PBXBuildFile; fileRef = 1589AED261A55924CA917D8D /* AirMicApp.swift */; };
+		B177875EBECF40077F271133 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		C61DBEA49B9845B937AEE757 = {isa = PBXBuildFile; fileRef = B177875EBECF40077F271133 /* AppModel.swift */; };
+		65F991D7A4EEB9F745A69C7A = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Haptics.swift; sourceTree = "<group>"; };
+		A01D22CAFC63558E15561883 = {isa = PBXBuildFile; fileRef = 65F991D7A4EEB9F745A69C7A /* Haptics.swift */; };
+		416A50E946EE2EF09B8EE083 = {isa = PBXGroup; children = (
+				1589AED261A55924CA917D8D,
+				B177875EBECF40077F271133,
+				65F991D7A4EEB9F745A69C7A,
+			); path = App; sourceTree = "<group>"; };
+		07E33521CC4BB77092B93CF2 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioSessionController.swift; sourceTree = "<group>"; };
+		BB916B854AD67329C2BA9C32 = {isa = PBXBuildFile; fileRef = 07E33521CC4BB77092B93CF2 /* AudioSessionController.swift */; };
+		B6A5E7CAC67FC4A54CB997B7 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioSettings.swift; sourceTree = "<group>"; };
+		326BA69213C49062084A3405 = {isa = PBXBuildFile; fileRef = B6A5E7CAC67FC4A54CB997B7 /* AudioSettings.swift */; };
+		3D0FF1BC6A43CF828A1FEC0F = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MicrophoneEngine.swift; sourceTree = "<group>"; };
+		10811D784EE30062A3483F71 = {isa = PBXBuildFile; fileRef = 3D0FF1BC6A43CF828A1FEC0F /* MicrophoneEngine.swift */; };
+		B5E72247FCD1E7E524D76A34 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignalAnalyzer.swift; sourceTree = "<group>"; };
+		C5C081FA81DAEC945367963B = {isa = PBXBuildFile; fileRef = B5E72247FCD1E7E524D76A34 /* SignalAnalyzer.swift */; };
+		D3AB55ECAEE5F6C06D5BC4E3 = {isa = PBXGroup; children = (
+				07E33521CC4BB77092B93CF2,
+				B6A5E7CAC67FC4A54CB997B7,
+				3D0FF1BC6A43CF828A1FEC0F,
+				B5E72247FCD1E7E524D76A34,
+			); path = Audio; sourceTree = "<group>"; };
+		95ECDB9A8EBD68FA7A4D51B0 = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		238CA5209820A3C6FC10591F = {isa = PBXBuildFile; fileRef = 95ECDB9A8EBD68FA7A4D51B0 /* Assets.xcassets */; };
+		75D1A87909346E6FDE4C2863 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		CC40A394E1B4F566612EA90E = {isa = PBXGroup; children = (
+				95ECDB9A8EBD68FA7A4D51B0,
+				75D1A87909346E6FDE4C2863,
+			); path = Resources; sourceTree = "<group>"; };
+		8E575C48A78AA029AEB3A1F8 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlSlider.swift; sourceTree = "<group>"; };
+		F4CC255A21F5F74098EE0665 = {isa = PBXBuildFile; fileRef = 8E575C48A78AA029AEB3A1F8 /* ControlSlider.swift */; };
+		4B459BEA5210EC602C68A6D7 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoutePicker.swift; sourceTree = "<group>"; };
+		F8147D85E1FF3E0E74537773 = {isa = PBXBuildFile; fileRef = 4B459BEA5210EC602C68A6D7 /* RoutePicker.swift */; };
+		71414393DB72AC32443F1C7E = {isa = PBXGroup; children = (
+				8E575C48A78AA029AEB3A1F8,
+				4B459BEA5210EC602C68A6D7,
+			); path = Components; sourceTree = "<group>"; };
+		BFC3F0240F1539828DBC23F5 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MicButton.swift; sourceTree = "<group>"; };
+		790C856C070A441B3536C889 = {isa = PBXBuildFile; fileRef = BFC3F0240F1539828DBC23F5 /* MicButton.swift */; };
+		D5ACF4322F2CA7AF238B2641 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MicScreen.swift; sourceTree = "<group>"; };
+		0589BD2DA679E9BDCBC27224 = {isa = PBXBuildFile; fileRef = D5ACF4322F2CA7AF238B2641 /* MicScreen.swift */; };
+		96E982586044B9672708DAC7 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeakerCard.swift; sourceTree = "<group>"; };
+		320B2BAF8FEFE34F18AFBF6B = {isa = PBXBuildFile; fileRef = 96E982586044B9672708DAC7 /* SpeakerCard.swift */; };
+		676510C8371B62017045C267 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaveformView.swift; sourceTree = "<group>"; };
+		FB8AD56D689B5BF40080092B = {isa = PBXBuildFile; fileRef = 676510C8371B62017045C267 /* WaveformView.swift */; };
+		4CAE77A9559511027C2DFEFA = {isa = PBXGroup; children = (
+				BFC3F0240F1539828DBC23F5,
+				D5ACF4322F2CA7AF238B2641,
+				96E982586044B9672708DAC7,
+				676510C8371B62017045C267,
+			); path = Mic; sourceTree = "<group>"; };
+		CF427DD47476E4011B64B371 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		612187769ADC95EE4989D01B = {isa = PBXBuildFile; fileRef = CF427DD47476E4011B64B371 /* RootView.swift */; };
+		5ED43725E40A5E7F847D2F1B = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectionScreen.swift; sourceTree = "<group>"; };
+		73B03B139B9F441EE0E92AB4 = {isa = PBXBuildFile; fileRef = 5ED43725E40A5E7F847D2F1B /* ConnectionScreen.swift */; };
+		F08BE5573F300B0BB0C85539 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsScreen.swift; sourceTree = "<group>"; };
+		66CBD90BCBE524BA8536A46A = {isa = PBXBuildFile; fileRef = F08BE5573F300B0BB0C85539 /* SettingsScreen.swift */; };
+		AA1E765C9A85EAC296CEC903 = {isa = PBXGroup; children = (
+				5ED43725E40A5E7F847D2F1B,
+				F08BE5573F300B0BB0C85539,
+			); path = Settings; sourceTree = "<group>"; };
+		E9FE89977F034D894C5F8357 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundScreen.swift; sourceTree = "<group>"; };
+		A3B5B811C5CCA2CDB52FB9EE = {isa = PBXBuildFile; fileRef = E9FE89977F034D894C5F8357 /* SoundScreen.swift */; };
+		AAACC4503DE6D2147233FD2B = {isa = PBXGroup; children = (
+				E9FE89977F034D894C5F8357,
+			); path = Sound; sourceTree = "<group>"; };
+		F1254D388A18F8886D21380A = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		807DF9911E5420853BF1ABC3 = {isa = PBXBuildFile; fileRef = F1254D388A18F8886D21380A /* Theme.swift */; };
+		45008D348891EF2D8B1B5134 = {isa = PBXGroup; children = (
+				71414393DB72AC32443F1C7E,
+				4CAE77A9559511027C2DFEFA,
+				CF427DD47476E4011B64B371,
+				AA1E765C9A85EAC296CEC903,
+				AAACC4503DE6D2147233FD2B,
+				F1254D388A18F8886D21380A,
+			); path = UI; sourceTree = "<group>"; };
+		37B73DBB9B356513A92F989A = {isa = PBXGroup; children = (
+				416A50E946EE2EF09B8EE083,
+				D3AB55ECAEE5F6C06D5BC4E3,
+				CC40A394E1B4F566612EA90E,
+				45008D348891EF2D8B1B5134,
+			); path = AirMic; sourceTree = "<group>"; };
+		F5BF48AA40CAD7891EB709FC = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AirMic.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		2AC8BA37DAC32D5437812408 = {isa = PBXGroup; children = (
+				F5BF48AA40CAD7891EB709FC,
+			); name = Products; sourceTree = "<group>"; };
+		4EAE695AD1F489F78EA3E1C6 = {isa = PBXGroup; children = (
+				37B73DBB9B356513A92F989A,
+				2AC8BA37DAC32D5437812408,
+			); sourceTree = "<group>"; };
+		C4D5163706E5908DC9E032F3 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (
+				CDE18676869A4040AB895B0D /* AirMicApp.swift in Sources */,
+				C61DBEA49B9845B937AEE757 /* AppModel.swift in Sources */,
+				A01D22CAFC63558E15561883 /* Haptics.swift in Sources */,
+				BB916B854AD67329C2BA9C32 /* AudioSessionController.swift in Sources */,
+				326BA69213C49062084A3405 /* AudioSettings.swift in Sources */,
+				10811D784EE30062A3483F71 /* MicrophoneEngine.swift in Sources */,
+				C5C081FA81DAEC945367963B /* SignalAnalyzer.swift in Sources */,
+				F4CC255A21F5F74098EE0665 /* ControlSlider.swift in Sources */,
+				F8147D85E1FF3E0E74537773 /* RoutePicker.swift in Sources */,
+				790C856C070A441B3536C889 /* MicButton.swift in Sources */,
+				0589BD2DA679E9BDCBC27224 /* MicScreen.swift in Sources */,
+				320B2BAF8FEFE34F18AFBF6B /* SpeakerCard.swift in Sources */,
+				FB8AD56D689B5BF40080092B /* WaveformView.swift in Sources */,
+				612187769ADC95EE4989D01B /* RootView.swift in Sources */,
+				73B03B139B9F441EE0E92AB4 /* ConnectionScreen.swift in Sources */,
+				66CBD90BCBE524BA8536A46A /* SettingsScreen.swift in Sources */,
+				A3B5B811C5CCA2CDB52FB9EE /* SoundScreen.swift in Sources */,
+				807DF9911E5420853BF1ABC3 /* Theme.swift in Sources */,
+			); runOnlyForDeploymentPostprocessing = 0; };
+		C18F88D444D8FE65E18D39E9 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (
+			); runOnlyForDeploymentPostprocessing = 0; };
+		4FDAD6DB49035FA75C21467D = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (
+				238CA5209820A3C6FC10591F /* Assets.xcassets in Resources */,
+			); runOnlyForDeploymentPostprocessing = 0; };
+		EA6E7F52E77C53940FEB4878 = {isa = XCBuildConfiguration; buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			}; name = Debug; };
+		FF11D6D995943C84B1E7799C = {isa = XCBuildConfiguration; buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = AirMic/Resources/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.airmic;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			}; name = Debug; };
+		EA0DB2F0C56EDD597239149A = {isa = XCBuildConfiguration; buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			}; name = Release; };
+		96B5313AD4AAAA81F4DC5D33 = {isa = XCBuildConfiguration; buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = AirMic/Resources/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.airmic;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			}; name = Release; };
+		B61A476A5531CC175278BDCF = {isa = XCConfigurationList; buildConfigurations = (
+				EA6E7F52E77C53940FEB4878,
+				EA0DB2F0C56EDD597239149A,
+			); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		E589D98E9C10B6E6EF092B1C = {isa = XCConfigurationList; buildConfigurations = (
+				FF11D6D995943C84B1E7799C,
+				96B5313AD4AAAA81F4DC5D33,
+			); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		2FFDD78210792ABEF06BC12B = {isa = PBXNativeTarget; buildConfigurationList = E589D98E9C10B6E6EF092B1C; buildPhases = (
+				C4D5163706E5908DC9E032F3,
+				C18F88D444D8FE65E18D39E9,
+				4FDAD6DB49035FA75C21467D,
+			); buildRules = (
+			); dependencies = (
+			); name = AirMic; productName = AirMic; productReference = F5BF48AA40CAD7891EB709FC; productType = "com.apple.product-type.application"; };
+		2117F3A53C3C95902B3843E5 = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastSwiftUpdateCheck = 1600; LastUpgradeCheck = 1600; TargetAttributes = {2FFDD78210792ABEF06BC12B = {CreatedOnToolsVersion = 16.0; }; }; }; buildConfigurationList = B61A476A5531CC175278BDCF; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (
+				en,
+				Base,
+			); mainGroup = 4EAE695AD1F489F78EA3E1C6; productRefGroup = 2AC8BA37DAC32D5437812408; projectDirPath = ""; projectRoot = ""; targets = (
+				2FFDD78210792ABEF06BC12B,
+			); };
+	};
+	rootObject = 2117F3A53C3C95902B3843E5;
+}
