@@ -1,0 +1,51 @@
+name: Simulator screenshots
+
+on:
+  workflow_dispatch:
+
+jobs:
+  screenshots:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build for Simulator
+        run: |
+          set -o pipefail
+          xcodebuild -project AirMic.xcodeproj -scheme AirMic -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO build | tail -n 30
+      - name: Boot simulator and capture
+        run: |
+          set -euo pipefail
+          DEVICE=$(xcrun simctl list devices available -j | python3 -c "
+          import sys,json
+          d=json.load(sys.stdin)['devices']
+          names=[x for rt in d for x in d[rt] if 'iOS' in rt]
+          pick=[x for x in names if x['name']=='iPhone 16 Pro'] or [x for x in names if x['name'].startswith('iPhone')]
+          print(pick[0]['udid'])")
+          echo "Device: $DEVICE"
+          xcrun simctl boot "$DEVICE"
+          xcrun simctl bootstatus "$DEVICE" -b
+          xcrun simctl ui "$DEVICE" appearance dark
+          xcrun simctl status_bar "$DEVICE" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
+          xcrun simctl privacy "$DEVICE" grant microphone com.example.airmic || true
+          APP=$(find build/Build/Products -name 'AirMic.app' -maxdepth 3 | head -1)
+          xcrun simctl install "$DEVICE" "$APP"
+          mkdir -p shots
+          shot () {
+            xcrun simctl terminate "$DEVICE" com.example.airmic 2>/dev/null || true
+            xcrun simctl launch "$DEVICE" com.example.airmic -AirMicTab "$2" -AirMicShot "$3" -AirMicShotSheet "$4"
+            sleep 6
+            xcrun simctl io "$DEVICE" screenshot "shots/$1.png"
+          }
+          shot 1-mic-no-speaker   mic      none 0
+          shot 2-mic-ready        mic      off  0
+          shot 3-mic-live         mic      live 0
+          shot 4-sound            sound    live 0
+          shot 5-settings         settings live 0
+          shot 6-speaker-sheet    mic      off  1
+          ls -la shots
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: shots/*.png

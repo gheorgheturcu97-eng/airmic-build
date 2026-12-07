@@ -24,7 +24,7 @@ enum AppTab: String, CaseIterable, Identifiable {
 struct RootView: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var meter: MeterModel
-    @State private var tab: AppTab = .mic
+    @State private var tab: AppTab = AppTab(rawValue: UserDefaults.standard.string(forKey: "AirMicTab") ?? "") ?? .mic
 
     var body: some View {
         ZStack {

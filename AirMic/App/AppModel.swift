@@ -164,6 +164,9 @@ final class AppModel: ObservableObject {
 
         session.configureCategory(mixWithOthers: mixWithOthers)
         refreshRoute()
+        #if DEBUG
+        applyScreenshotModeIfRequested()
+        #endif
     }
 
     // MARK: - Permission
@@ -394,6 +397,9 @@ final class AppModel: ObservableObject {
     // MARK: - System events
 
     func refreshRoute() {
+        #if DEBUG
+        if screenshotTimer != nil || screenshotRoute != nil { return }
+        #endif
         route = session.currentRoute()
     }
 
@@ -459,4 +465,47 @@ final class AppModel: ObservableObject {
     private func updateIdleTimer() {
         UIApplication.shared.isIdleTimerDisabled = keepScreenAwake && micState == .live
     }
+
+    // MARK: - Screenshot mode (DEBUG builds only)
+
+    #if DEBUG
+    private var screenshotTimer: Timer?
+    private var screenshotRoute: RouteInfo?
+    private var screenshotClock = 0.0
+
+    /// Launch with `-AirMicShot off|live` to show a connected speaker (and the
+    /// LIVE state with a synthetic level meter) in the Simulator, which has no
+    /// Bluetooth. Never active in Release builds or without the launch argument.
+    private func applyScreenshotModeIfRequested() {
+        guard let mode = UserDefaults.standard.string(forKey: "AirMicShot"), mode != "none" else { return }
+        var r = RouteInfo()
+        r.outputName = "JBL Flip 6"
+        r.outputPort = .bluetoothA2DP
+        r.sampleRate = 48_000
+        r.ioBufferDuration = 0.0053
+        r.inputLatency = 0.004
+        r.outputLatency = 0.165
+        screenshotRoute = r
+        route = r
+        measuredLatencyMs = 186
+        if UserDefaults.standard.bool(forKey: "AirMicShotSheet") { showConnection = true }
+        guard mode == "live" else { return }
+        micState = .live
+        liveSince = Date().addingTimeInterval(-754)
+        diagnostics.sessionsStarted = 3
+        diagnostics.longestSession = 1_032
+        diagnostics.routeChanges = 2
+        diagnostics.feedbackEvents = 1
+        let timer = Timer(timeInterval: 1.0 / 40, repeats: true) { [weak self] _ in
+            guard let self else { return }
+            self.screenshotClock += 1.0 / 40
+            let t = self.screenshotClock
+            let syllable = max(0, sin(2 * .pi * 2.3 * t)) * (0.75 + 0.25 * sin(2 * .pi * 0.31 * t))
+            let levels = (0..<4).map { _ in Float(min(1, 0.35 + 0.55 * syllable + Double.random(in: -0.06...0.06))) }
+            self.meter.push(MicrophoneEngine.Meter(levels: levels, peak: 0.5))
+        }
+        RunLoop.main.add(timer, forMode: .common)
+        screenshotTimer = timer
+    }
+    #endif
 }
